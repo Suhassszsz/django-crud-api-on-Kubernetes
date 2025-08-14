@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: django-crud-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: django-crud-api
+  template:
+    metadata:
+      labels:
+        app: django-crud-api
+    spec:
+      containers:
+      - name: django-crud-api
+        image: your-dockerhub-username/django-crud-api:latest
+        ports:
+        - containerPort: 8000
